@@ -1,0 +1,2264 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>P.Ravi kumar | AI Engineer Portfolio</title>
+
+    <meta name="description"
+        content="Portfolio of P.Ravi kumar - B.Tech Computer Science Engineering student and aspiring AI Engineer.">
+
+    <style>
+
+        /* =====================================================
+           GLOBAL
+        ===================================================== */
+
+        :root {
+            --bg: #0d1117;
+            --bg-light: #161b22;
+            --card: #161b22;
+            --border: #30363d;
+            --text: #f0f6fc;
+            --muted: #8b949e;
+            --blue: #58a6ff;
+            --green: #3fb950;
+            --purple: #bc8cff;
+            --cyan: #39c5cf;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family:
+                -apple-system,
+                BlinkMacSystemFont,
+                "Segoe UI",
+                Roboto,
+                Helvetica,
+                Arial,
+                sans-serif;
+
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        button {
+            font-family: inherit;
+        }
+
+
+        /* =====================================================
+           SCROLL BAR
+        ===================================================== */
+
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--bg);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--border);
+            border-radius: 10px;
+        }
+
+
+        /* =====================================================
+           NAVBAR
+        ===================================================== */
+
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+
+            width: 100%;
+
+            z-index: 999;
+
+            background: rgba(13, 17, 23, 0.90);
+
+            backdrop-filter: blur(15px);
+
+            border-bottom: 1px solid var(--border);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+
+            margin: auto;
+
+            padding: 16px 25px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+        }
+
+        .brand {
+            display: flex;
+
+            align-items: center;
+
+            gap: 10px;
+
+            font-size: 20px;
+
+            font-weight: 700;
+        }
+
+        .brand-icon {
+            width: 34px;
+            height: 34px;
+
+            display: flex;
+
+            align-items: center;
+            justify-content: center;
+
+            border-radius: 50%;
+
+            background: var(--blue);
+
+            color: #0d1117;
+
+            font-weight: bold;
+        }
+
+        .nav-links {
+            display: flex;
+
+            list-style: none;
+
+            gap: 28px;
+        }
+
+        .nav-links a {
+            color: var(--muted);
+
+            font-size: 14px;
+
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--text);
+        }
+
+        .menu-btn {
+            display: none;
+
+            border: 1px solid var(--border);
+
+            background: var(--bg-light);
+
+            color: var(--text);
+
+            padding: 7px 10px;
+
+            border-radius: 6px;
+
+            cursor: pointer;
+
+            font-size: 20px;
+        }
+
+
+        /* =====================================================
+           HERO
+        ===================================================== */
+
+        .hero {
+            min-height: 100vh;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            padding:
+                130px
+                25px
+                80px;
+
+            position: relative;
+
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: "";
+
+            position: absolute;
+
+            width: 500px;
+            height: 500px;
+
+            background:
+                radial-gradient(
+                    circle,
+                    rgba(88,166,255,0.15),
+                    transparent 70%
+                );
+
+            top: -100px;
+            left: -150px;
+        }
+
+        .hero::after {
+            content: "";
+
+            position: absolute;
+
+            width: 500px;
+            height: 500px;
+
+            background:
+                radial-gradient(
+                    circle,
+                    rgba(188,140,255,0.12),
+                    transparent 70%
+                );
+
+            bottom: -200px;
+            right: -100px;
+        }
+
+        .hero-content {
+            max-width: 1000px;
+
+            text-align: center;
+
+            position: relative;
+
+            z-index: 2;
+        }
+
+        .availability {
+            display: inline-flex;
+
+            align-items: center;
+
+            gap: 8px;
+
+            padding: 6px 13px;
+
+            border: 1px solid var(--border);
+
+            border-radius: 20px;
+
+            color: var(--muted);
+
+            font-size: 13px;
+
+            margin-bottom: 25px;
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+
+            background: var(--green);
+
+            border-radius: 50%;
+
+            box-shadow:
+                0 0 10px var(--green);
+        }
+
+        .hero h1 {
+            font-size: clamp(45px, 8vw, 82px);
+
+            line-height: 1.05;
+
+            letter-spacing: -3px;
+
+            margin-bottom: 15px;
+        }
+
+        .hero h1 span {
+            color: var(--blue);
+        }
+
+        .hero-subtitle {
+            font-size: clamp(20px, 3vw, 30px);
+
+            color: var(--muted);
+
+            margin-bottom: 20px;
+        }
+
+        .typing {
+            color: var(--cyan);
+
+            font-weight: 600;
+        }
+
+        .hero-description {
+            max-width: 720px;
+
+            margin: auto;
+
+            color: var(--muted);
+
+            font-size: 17px;
+        }
+
+        .hero-buttons {
+            margin-top: 35px;
+
+            display: flex;
+
+            justify-content: center;
+
+            flex-wrap: wrap;
+
+            gap: 12px;
+        }
+
+        .btn {
+            padding: 11px 20px;
+
+            border-radius: 7px;
+
+            font-weight: 600;
+
+            font-size: 14px;
+
+            border: 1px solid var(--border);
+
+            transition: 0.3s;
+        }
+
+        .btn-primary {
+            background: var(--blue);
+
+            color: #07111d;
+
+            border-color: var(--blue);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+
+            box-shadow:
+                0 8px 25px rgba(88,166,255,0.25);
+        }
+
+        .btn-outline {
+            background: var(--bg-light);
+
+            color: var(--text);
+        }
+
+        .btn-outline:hover {
+            border-color: var(--blue);
+
+            color: var(--blue);
+
+            transform: translateY(-3px);
+        }
+
+
+        /* =====================================================
+           SECTIONS
+        ===================================================== */
+
+        section {
+            padding: 100px 25px;
+        }
+
+        .container {
+            max-width: 1100px;
+
+            margin: auto;
+        }
+
+        .section-header {
+            margin-bottom: 45px;
+        }
+
+        .section-label {
+            color: var(--blue);
+
+            font-family: monospace;
+
+            font-size: 14px;
+
+            margin-bottom: 8px;
+        }
+
+        .section-title {
+            font-size: 36px;
+
+            letter-spacing: -1px;
+        }
+
+        .section-description {
+            color: var(--muted);
+
+            margin-top: 8px;
+
+            max-width: 650px;
+        }
+
+
+        /* =====================================================
+           ABOUT
+        ===================================================== */
+
+        .about-grid {
+            display: grid;
+
+            grid-template-columns:
+                1.5fr 1fr;
+
+            gap: 30px;
+        }
+
+        .about-card {
+            padding: 30px;
+
+            background: var(--card);
+
+            border: 1px solid var(--border);
+
+            border-radius: 10px;
+        }
+
+        .about-card p {
+            color: var(--muted);
+
+            margin-bottom: 18px;
+        }
+
+        .info-list {
+            list-style: none;
+        }
+
+        .info-list li {
+            padding: 10px 0;
+
+            border-bottom:
+                1px solid var(--border);
+
+            color: var(--muted);
+
+            font-size: 14px;
+        }
+
+        .info-list li:last-child {
+            border-bottom: none;
+        }
+
+        .info-list strong {
+            color: var(--text);
+        }
+
+
+        /* =====================================================
+           EDUCATION
+        ===================================================== */
+
+        .timeline {
+            position: relative;
+
+            padding-left: 30px;
+
+            border-left:
+                2px solid var(--border);
+        }
+
+        .timeline-item {
+            position: relative;
+
+            margin-bottom: 35px;
+        }
+
+        .timeline-item::before {
+            content: "";
+
+            position: absolute;
+
+            width: 12px;
+            height: 12px;
+
+            border-radius: 50%;
+
+            background: var(--blue);
+
+            border: 3px solid var(--bg);
+
+            left: -37px;
+
+            top: 7px;
+        }
+
+        .timeline-card {
+            background: var(--card);
+
+            border: 1px solid var(--border);
+
+            border-radius: 10px;
+
+            padding: 25px;
+
+            transition: 0.3s;
+        }
+
+        .timeline-card:hover {
+            border-color: var(--blue);
+
+            transform: translateX(5px);
+        }
+
+        .timeline-date {
+            color: var(--green);
+
+            font-family: monospace;
+
+            font-size: 13px;
+
+            margin-bottom: 7px;
+        }
+
+        .timeline-card h3 {
+            font-size: 21px;
+
+            margin-bottom: 5px;
+        }
+
+        .timeline-card h4 {
+            color: var(--blue);
+
+            font-weight: 500;
+
+            margin-bottom: 8px;
+        }
+
+        .timeline-card p {
+            color: var(--muted);
+        }
+
+
+        /* =====================================================
+           SKILLS
+        ===================================================== */
+
+        .skills-grid {
+            display: grid;
+
+            grid-template-columns:
+                repeat(4, 1fr);
+
+            gap: 15px;
+        }
+
+        .skill {
+            padding: 20px;
+
+            background: var(--card);
+
+            border: 1px solid var(--border);
+
+            border-radius: 9px;
+
+            transition: 0.3s;
+        }
+
+        .skill:hover {
+            transform: translateY(-5px);
+
+            border-color: var(--blue);
+        }
+
+        .skill-icon {
+            font-size: 25px;
+
+            margin-bottom: 10px;
+        }
+
+        .skill h3 {
+            font-size: 16px;
+
+            margin-bottom: 5px;
+        }
+
+        .skill p {
+            color: var(--muted);
+
+            font-size: 13px;
+        }
+
+
+        /* =====================================================
+           PROJECTS
+        ===================================================== */
+
+        .projects {
+            background: #010409;
+        }
+
+        .project-grid {
+            display: grid;
+
+            grid-template-columns:
+                repeat(2, 1fr);
+
+            gap: 20px;
+        }
+
+        .project {
+            background: var(--card);
+
+            border: 1px solid var(--border);
+
+            border-radius: 10px;
+
+            padding: 28px;
+
+            transition: 0.3s;
+
+            display: flex;
+
+            flex-direction: column;
+        }
+
+        .project:hover {
+            border-color: var(--blue);
+
+            transform: translateY(-6px);
+
+            box-shadow:
+                0 15px 40px rgba(0,0,0,0.3);
+        }
+
+        .project-top {
+            display: flex;
+
+            justify-content: space-between;
+
+            margin-bottom: 18px;
+        }
+
+        .folder {
+            font-size: 28px;
+
+            color: var(--blue);
+        }
+
+        .project-links a {
+            color: var(--muted);
+
+            margin-left: 12px;
+
+            font-size: 18px;
+        }
+
+        .project-links a:hover {
+            color: var(--blue);
+        }
+
+        .project h3 {
+            font-size: 21px;
+
+            margin-bottom: 10px;
+        }
+
+        .project h3:hover {
+            color: var(--blue);
+        }
+
+        .project p {
+            color: var(--muted);
+
+            font-size: 14px;
+
+            flex-grow: 1;
+        }
+
+        .project-date {
+            color: var(--green);
+
+            font-size: 12px;
+
+            font-family: monospace;
+
+            margin-top: 12px;
+        }
+
+        .tags {
+            display: flex;
+
+            flex-wrap: wrap;
+
+            gap: 7px;
+
+            margin-top: 20px;
+        }
+
+        .tag {
+            padding: 4px 9px;
+
+            background: #21262d;
+
+            color: var(--blue);
+
+            border-radius: 20px;
+
+            font-size: 12px;
+        }
+
+
+        /* =====================================================
+           ACHIEVEMENTS
+        ===================================================== */
+
+        .achievement-grid {
+            display: grid;
+
+            grid-template-columns:
+                repeat(3, 1fr);
+
+            gap: 20px;
+        }
+
+        .achievement {
+            padding: 25px;
+
+            background: var(--card);
+
+            border: 1px solid var(--border);
+
+            border-radius: 10px;
+
+            transition: 0.3s;
+        }
+
+        .achievement:hover {
+            border-color: var(--purple);
+
+            transform: translateY(-5px);
+        }
+
+        .achievement-icon {
+            font-size: 28px;
+
+            margin-bottom: 12px;
+        }
+
+        .achievement h3 {
+            font-size: 18px;
+
+            margin-bottom: 8px;
+        }
+
+        .achievement p {
+            color: var(--muted);
+
+            font-size: 14px;
+        }
+
+
+        /* =====================================================
+           GITHUB STYLE STATS
+        ===================================================== */
+
+        .stats {
+            display: grid;
+
+            grid-template-columns:
+                repeat(4, 1fr);
+
+            gap: 15px;
+
+            margin-top: 35px;
+        }
+
+        .stat {
+            text-align: center;
+
+            padding: 25px 15px;
+
+            background: var(--card);
+
+            border: 1px solid var(--border);
+
+            border-radius: 10px;
+        }
+
+        .stat-number {
+            color: var(--blue);
+
+            font-size: 30px;
+
+            font-weight: bold;
+        }
+
+        .stat-label {
+            color: var(--muted);
+
+            font-size: 13px;
+        }
+
+
+        /* =====================================================
+           CONTACT
+        ===================================================== */
+
+        .contact {
+            text-align: center;
+
+            background:
+                linear-gradient(
+                    180deg,
+                    var(--bg),
+                    #010409
+                );
+        }
+
+        .contact-content {
+            max-width: 700px;
+
+            margin: auto;
+        }
+
+        .contact h2 {
+            font-size: 42px;
+
+            margin-bottom: 15px;
+        }
+
+        .contact p {
+            color: var(--muted);
+
+            margin-bottom: 30px;
+        }
+
+        .contact-links {
+            display: flex;
+
+            justify-content: center;
+
+            flex-wrap: wrap;
+
+            gap: 12px;
+        }
+
+
+        /* =====================================================
+           FOOTER
+        ===================================================== */
+
+        footer {
+            border-top:
+                1px solid var(--border);
+
+            padding: 25px;
+
+            text-align: center;
+
+            color: var(--muted);
+
+            font-size: 13px;
+        }
+
+        footer span {
+            color: var(--blue);
+        }
+
+
+        /* =====================================================
+           SCROLL ANIMATION
+        ===================================================== */
+
+        .reveal {
+            opacity: 0;
+
+            transform: translateY(30px);
+
+            transition:
+                opacity 0.7s ease,
+                transform 0.7s ease;
+        }
+
+        .reveal.show {
+            opacity: 1;
+
+            transform: translateY(0);
+        }
+
+
+        /* =====================================================
+           MOBILE
+        ===================================================== */
+
+        @media(max-width: 850px) {
+
+            .menu-btn {
+                display: block;
+            }
+
+            .nav-links {
+                display: none;
+
+                position: absolute;
+
+                top: 67px;
+
+                left: 0;
+
+                width: 100%;
+
+                background: var(--bg);
+
+                border-bottom:
+                    1px solid var(--border);
+
+                flex-direction: column;
+
+                padding: 20px 25px;
+
+                gap: 18px;
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .about-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .skills-grid {
+                grid-template-columns:
+                    repeat(2, 1fr);
+            }
+
+            .project-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .achievement-grid {
+                grid-template-columns:
+                    repeat(2, 1fr);
+            }
+
+            .stats {
+                grid-template-columns:
+                    repeat(2, 1fr);
+            }
+        }
+
+
+        @media(max-width: 500px) {
+
+            section {
+                padding: 75px 18px;
+            }
+
+            .hero {
+                padding-left: 18px;
+                padding-right: 18px;
+            }
+
+            .hero h1 {
+                letter-spacing: -2px;
+            }
+
+            .skills-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .achievement-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .stats {
+                grid-template-columns: 1fr;
+            }
+
+            .section-title {
+                font-size: 30px;
+            }
+
+            .contact h2 {
+                font-size: 32px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<!-- =========================================================
+     NAVBAR
+========================================================= -->
+
+<header class="navbar">
+
+    <div class="nav-container">
+
+        <a href="#home" class="brand">
+
+            <div class="brand-icon">
+                G
+            </div>
+
+            P.Ravi kumar
+
+        </a>
+
+
+        <ul class="nav-links" id="navLinks">
+
+            <li>
+                <a href="#about">About</a>
+            </li>
+
+            <li>
+                <a href="#education">Education</a>
+            </li>
+
+            <li>
+                <a href="#skills">Skills</a>
+            </li>
+
+            <li>
+                <a href="#projects">Projects</a>
+            </li>
+
+            <li>
+                <a href="#achievements">Achievements</a>
+            </li>
+
+            <li>
+                <a href="#contact">Contact</a>
+            </li>
+
+        </ul>
+
+
+        <button class="menu-btn" id="menuBtn">
+            ☰
+        </button>
+
+    </div>
+
+</header>
+
+
+<!-- =========================================================
+     HERO
+========================================================= -->
+
+<section id="home" class="hero">
+
+    <div class="hero-content reveal">
+
+        <div class="availability">
+
+            <span class="status-dot"></span>
+
+            Open to Internship Opportunities
+
+        </div>
+
+
+        <h1>
+            Hi, I'm
+            <span>P.Ravi kumar</span>
+        </h1>
+
+
+        <div class="hero-subtitle">
+
+            I'm an
+            <span class="typing" id="typing"></span>
+
+        </div>
+
+
+        <p class="hero-description">
+
+            B.Tech Computer Science Engineering student
+            passionate about programming, Data Structures,
+            Artificial Intelligence and building real-world
+            software projects.
+
+        </p>
+
+
+        <div class="hero-buttons">
+
+            <a href="#projects"
+               class="btn btn-primary">
+
+                View Projects
+
+            </a>
+
+
+            <!-- CHANGE LINK -->
+
+            <a href="https://github.com/"
+               target="_blank"
+               class="btn btn-outline">
+
+                GitHub
+
+            </a>
+
+
+            <!-- CHANGE LINK -->
+
+            <a href="https://www.linkedin.com/"
+               target="_blank"
+               class="btn btn-outline">
+
+                LinkedIn
+
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================================
+     ABOUT
+========================================================= -->
+
+<section id="about">
+
+    <div class="container reveal">
+
+        <div class="section-header">
+
+            <div class="section-label">
+                01. ABOUT ME
+            </div>
+
+            <h2 class="section-title">
+                Who I Am
+            </h2>
+
+            <p class="section-description">
+                A computer science student focused on building
+                strong foundations and becoming an AI Engineer.
+            </p>
+
+        </div>
+
+
+        <div class="about-grid">
+
+
+            <div class="about-card">
+
+                <p>
+                    I am a B.Tech Computer Science Engineering
+                    student at Sai University, Chennai.
+                </p>
+
+                <p>
+                    My current focus is on strengthening my
+                    programming, Data Structures and Algorithms,
+                    Python and Artificial Intelligence skills.
+                </p>
+
+                <p>
+                    I enjoy solving programming problems,
+                    participating in coding contests and
+                    building projects that help me apply
+                    what I learn.
+                </p>
+
+                <p>
+                    My long-term goal is to become a strong
+                    AI Engineer and work on impactful
+                    technology products.
+                </p>
+
+            </div>
+
+
+            <div class="about-card">
+
+                <ul class="info-list">
+
+                    <li>
+                        <strong>Education:</strong>
+                        B.Tech CSE
+                    </li>
+
+                    <li>
+                        <strong>University:</strong>
+                        Sai University
+                    </li>
+
+                    <li>
+                        <strong>Location:</strong>
+                        Chennai, India
+                    </li>
+
+                    <li>
+                        <strong>Graduation:</strong>
+                        2029
+                    </li>
+
+                    <li>
+                        <strong>Focus:</strong>
+                        AI Engineering
+                    </li>
+
+                    <li>
+                        <strong>Languages:</strong>
+                        Python, C
+                    </li>
+
+                </ul>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================================
+     EDUCATION
+========================================================= -->
+
+<section id="education">
+
+    <div class="container reveal">
+
+        <div class="section-header">
+
+            <div class="section-label">
+                02. EDUCATION
+            </div>
+
+            <h2 class="section-title">
+                My Education
+            </h2>
+
+        </div>
+
+
+        <div class="timeline">
+
+            <div class="timeline-item">
+
+                <div class="timeline-card">
+
+                    <div class="timeline-date">
+                        2025 — 2029
+                    </div>
+
+                    <h3>
+                        Bachelor of Technology
+                    </h3>
+
+                    <h4>
+                        Computer Science Engineering
+                    </h4>
+
+                    <p>
+                        Sai University, Chennai
+                    </p>
+
+                    <p>
+                        Studying computer science fundamentals,
+                        programming, data structures, algorithms
+                        and emerging technology.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================================
+     SKILLS
+========================================================= -->
+
+<section id="skills">
+
+    <div class="container reveal">
+
+        <div class="section-header">
+
+            <div class="section-label">
+                03. SKILLS
+            </div>
+
+            <h2 class="section-title">
+                Technical Skills
+            </h2>
+
+            <p class="section-description">
+                Technologies and concepts I am learning
+                and developing proficiency in.
+            </p>
+
+        </div>
+
+
+        <div class="skills-grid">
+
+
+            <div class="skill">
+
+                <div class="skill-icon">
+                    🐍
+                </div>
+
+                <h3>
+                    Python
+                </h3>
+
+                <p>
+                    Programming, functions,
+                    problem solving and projects.
+                </p>
+
+            </div>
+
+
+            <div class="skill">
+
+                <div class="skill-icon">
+                    C
+                </div>
+
+                <h3>
+                    C Programming
+                </h3>
+
+                <p>
+                    Fundamentals, pointers,
+                    structures and algorithms.
+                </p>
+
+            </div>
+
+
+            <div class="skill">
+
+                <div class="skill-icon">
+                    🧩
+                </div>
+
+                <h3>
+                    Data Structures
+                </h3>
+
+                <p>
+                    Arrays, trees, searching,
+                    sorting and algorithms.
+                </p>
+
+            </div>
+
+
+            <div class="skill">
+
+                <div class="skill-icon">
+                    🧠
+                </div>
+
+                <h3>
+                    AI / ML
+                </h3>
+
+                <p>
+                    Machine learning and
+                    artificial intelligence.
+                </p>
+
+            </div>
+
+
+            <div class="skill">
+
+                <div class="skill-icon">
+                    💻
+                </div>
+
+                <h3>
+                    Problem Solving
+                </h3>
+
+                <p>
+                    Algorithmic thinking and
+                    competitive programming.
+                </p>
+
+            </div>
+
+
+            <div class="skill">
+
+                <div class="skill-icon">
+                    🌐
+                </div>
+
+                <h3>
+                    HTML / CSS
+                </h3>
+
+                <p>
+                    Responsive websites and
+                    portfolio development.
+                </p>
+
+            </div>
+
+
+            <div class="skill">
+
+                <div class="skill-icon">
+                    JS
+                </div>
+
+                <h3>
+                    JavaScript
+                </h3>
+
+                <p>
+                    Interactive web experiences
+                    and frontend logic.
+                </p>
+
+            </div>
+
+
+            <div class="skill">
+
+                <div class="skill-icon">
+                    🔧
+                </div>
+
+                <h3>
+                    Git & GitHub
+                </h3>
+
+                <p>
+                    Version control and
+                    project collaboration.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================================
+     PROJECTS
+========================================================= -->
+
+<section id="projects" class="projects">
+
+    <div class="container reveal">
+
+        <div class="section-header">
+
+            <div class="section-label">
+                04. PROJECTS
+            </div>
+
+            <h2 class="section-title">
+                Featured Projects
+            </h2>
+
+            <p class="section-description">
+                Projects I've worked on while developing
+                my programming and problem-solving skills.
+            </p>
+
+        </div>
+
+
+        <div class="project-grid">
+
+
+            <!-- PROJECT 1 -->
+
+            <div class="project">
+
+                <div class="project-top">
+
+                    <div class="folder">
+                        📁
+                    </div>
+
+                    <div class="project-links">
+
+                        <!-- CHANGE REPO LINK -->
+
+                        <a href="https://github.com/"
+                           target="_blank"
+                           title="GitHub Repository">
+
+                            ↗️
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+
+                <h3>
+                    Real Estate Platform —
+                    Tree Category System
+                </h3>
+
+
+                <p>
+                    A C-based hierarchical management system
+                    designed to organize real estate property
+                    categories using an N-ary tree.
+                    The project uses the Left-Child
+                    Right-Sibling representation to efficiently
+                    manage multiple child categories.
+                </p>
+
+
+                <div class="project-date">
+                    April 2026
+                </div>
+
+
+                <div class="tags">
+
+                    <span class="tag">C</span>
+
+                    <span class="tag">
+                        Data Structures
+                    </span>
+
+                    <span class="tag">
+                        Trees
+                    </span>
+
+                    <span class="tag">
+                        LCRS
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <!-- PROJECT 2 -->
+
+            <div class="project">
+
+                <div class="project-top">
+
+                    <div class="folder">
+                        📁
+                    </div>
+
+                    <div class="project-links">
+
+                        <!-- CHANGE REPO LINK -->
+
+                        <a href="https://github.com/"
+                           target="_blank"
+                           title="GitHub Repository">
+
+                            ↗️
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+
+                <h3>
+                    Interest Calculation System
+                </h3>
+
+
+                <p>
+                    A console-based application for calculating
+                    Simple Interest and Compound Interest.
+                    The application accepts principal amount,
+                    rate of interest and time period and
+                    performs the required calculations.
+                </p>
+
+
+                <div class="project-date">
+                    November 2025
+                </div>
+
+
+                <div class="tags">
+
+                    <span class="tag">C</span>
+
+                    <span class="tag">
+                        Python
+                    </span>
+
+                    <span class="tag">
+                        Functions
+                    </span>
+
+                    <span class="tag">
+                        Mathematics
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <!-- PROJECT 3 -->
+
+            <div class="project">
+
+                <div class="project-top">
+
+                    <div class="folder">
+                        📁
+                    </div>
+
+                    <div class="project-links">
+
+                        <a href="https://github.com/"
+                           target="_blank">
+
+                            ↗️
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+
+                <h3>
+                    Personal Developer Portfolio
+                </h3>
+
+
+                <p>
+                    A responsive developer portfolio designed
+                    to showcase education, technical skills,
+                    projects, achievements and coding profiles.
+                </p>
+
+
+                <div class="project-date">
+                    2026
+                </div>
+
+
+                <div class="tags">
+
+                    <span class="tag">
+                        HTML
+                    </span>
+
+                    <span class="tag">
+                        CSS
+                    </span>
+
+                    <span class="tag">
+                        JavaScript
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <!-- PROJECT 4 -->
+
+            <div class="project">
+
+                <div class="project-top">
+
+                    <div class="folder">
+                        📁
+                    </div>
+
+                    <div class="project-links">
+
+                        <a href="https://github.com/"
+                           target="_blank">
+
+                            ↗️
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+
+                <h3>
+                    Python Learning Projects
+                </h3>
+
+
+                <p>
+                    A collection of Python programming exercises
+                    covering fundamentals, functions, data
+                    structures, algorithms and problem solving.
+                </p>
+
+
+                <div class="project-date">
+                    2026
+                </div>
+
+
+                <div class="tags">
+
+                    <span class="tag">
+                        Python
+                    </span>
+
+                    <span class="tag">
+                        Algorithms
+                    </span>
+
+                    <span class="tag">
+                        DSA
+                    </span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- STATS -->
+
+        <div class="stats">
+
+            <div class="stat">
+
+                <div class="stat-number">
+                    2+
+                </div>
+
+                <div class="stat-label">
+                    Projects
+                </div>
+
+            </div>
+
+
+            <div class="stat">
+
+                <div class="stat-number">
+                    2+
+                </div>
+
+                <div class="stat-label">
+                    Programming Languages
+                </div>
+
+            </div>
+
+
+            <div class="stat">
+
+                <div class="stat-number">
+                    2029
+                </div>
+
+                <div class="stat-label">
+                    Graduation Year
+                </div>
+
+            </div>
+
+
+            <div class="stat">
+
+                <div class="stat-number">
+                    ∞
+                </div>
+
+                <div class="stat-label">
+                    Learning
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================================
+     ACHIEVEMENTS
+========================================================= -->
+
+<section id="achievements">
+
+    <div class="container reveal">
+
+        <div class="section-header">
+
+            <div class="section-label">
+                05. ACHIEVEMENTS
+            </div>
+
+            <h2 class="section-title">
+                Achievements & Activities
+            </h2>
+
+        </div>
+
+
+        <div class="achievement-grid">
+
+
+            <div class="achievement">
+
+                <div class="achievement-icon">
+                    🏆
+                </div>
+
+                <h3>
+                    HackerRank
+                </h3>
+
+                <p>
+                    Earned basic and intermediate
+                    programming certificates.
+                </p>
+
+            </div>
+
+
+            <div class="achievement">
+
+                <div class="achievement-icon">
+                    💻
+                </div>
+
+                <h3>
+                    Coding Contests
+                </h3>
+
+                <p>
+                    Participated in coding contests
+                    to improve problem-solving skills.
+                </p>
+
+            </div>
+
+
+            <div class="achievement">
+
+                <div class="achievement-icon">
+                    🧠
+                </div>
+
+                <h3>
+                    Continuous Learning
+                </h3>
+
+                <p>
+                    Currently developing skills in
+                    Python, DSA, AI and Machine Learning.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================================
+     CONTACT
+========================================================= -->
+
+<section id="contact" class="contact">
+
+    <div class="contact-content reveal">
+
+        <div class="section-label">
+            06. CONTACT
+        </div>
+
+        <h2>
+            Let's Connect
+        </h2>
+
+        <p>
+            I'm always interested in learning,
+            building projects and connecting with
+            other developers and technology enthusiasts.
+        </p>
+
+
+        <div class="contact-links">
+
+
+            <!-- CHANGE EMAIL -->
+
+            <a href="mailto:gollaprolugeethacharan@gmail.com"
+               class="btn btn-primary">
+
+                📧 Email Me
+
+            </a>
+
+
+            <!-- CHANGE GITHUB -->
+
+            <a href="https://github.com/"
+               target="_blank"
+               class="btn btn-outline">
+
+                GitHub
+
+            </a>
+
+
+            <!-- CHANGE LINKEDIN -->
+
+            <a href="https://www.linkedin.com/"
+               target="_blank"
+               class="btn btn-outline">
+
+                LinkedIn
+
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================================
+     FOOTER
+========================================================= -->
+
+<footer>
+
+    <p>
+        © <span id="year"></span>
+        P.Ravi kumar.
+        Built with HTML, CSS & JavaScript.
+    </p>
+
+</footer>
+
+
+<!-- =========================================================
+     JAVASCRIPT
+========================================================= -->
+
+<script>
+
+
+    /* =====================================================
+       MOBILE MENU
+    ===================================================== */
+
+    const menuBtn =
+        document.getElementById("menuBtn");
+
+    const navLinks =
+        document.getElementById("navLinks");
+
+
+    menuBtn.addEventListener("click", () => {
+
+        navLinks.classList.toggle("active");
+
+    });
+
+
+    /* Close menu after clicking a link */
+
+    document
+        .querySelectorAll(".nav-links a")
+        .forEach(link => {
+
+            link.addEventListener("click", () => {
+
+                navLinks.classList.remove("active");
+
+            });
+
+        });
+
+
+    /* =====================================================
+       TYPING ANIMATION
+    ===================================================== */
+
+    const typingElement =
+        document.getElementById("typing");
+
+
+    const roles = [
+
+        "AI Engineer",
+        "Software Engineer",
+        "Python Developer",
+        "Problem Solver"
+
+    ];
+
+
+    let roleIndex = 0;
+
+    let characterIndex = 0;
+
+    let deleting = false;
+
+
+    function typeEffect() {
+
+        const currentRole =
+            roles[roleIndex];
+
+
+        if (!deleting) {
+
+            typingElement.textContent =
+                currentRole.substring(
+                    0,
+                    characterIndex + 1
+                );
+
+            characterIndex++;
+
+
+            if (
+                characterIndex ===
+                currentRole.length
+            ) {
+
+                deleting = true;
+
+                setTimeout(
+                    typeEffect,
+                    1200
+                );
+
+                return;
+
+            }
+
+        } else {
+
+            typingElement.textContent =
+                currentRole.substring(
+                    0,
+                    characterIndex - 1
+                );
+
+            characterIndex--;
+
+
+            if (characterIndex === 0) {
+
+                deleting = false;
+
+                roleIndex =
+                    (roleIndex + 1)
+                    % roles.length;
+
+            }
+
+        }
+
+
+        setTimeout(
+            typeEffect,
+            deleting ? 50 : 90
+        );
+
+    }
+
+
+    typeEffect();
+
+
+    /* =====================================================
+       SCROLL REVEAL
+    ===================================================== */
+
+    const revealElements =
+        document.querySelectorAll(
+            ".reveal"
+        );
+
+
+    const revealObserver =
+        new IntersectionObserver(
+
+            entries => {
+
+                entries.forEach(entry => {
+
+                    if (
+                        entry.isIntersecting
+                    ) {
+
+                        entry.target.classList.add(
+                            "show"
+                        );
+
+                    }
+
+                });
+
+            },
+
+            {
+                threshold: 0.12
+            }
+
+        );
+
+
+    revealElements.forEach(element => {
+
+        revealObserver.observe(element);
+
+    });
+
+
+    /* =====================================================
+       CURRENT YEAR
+    ===================================================== */
+
+    document.getElementById("year")
+        .textContent =
+        new Date().getFullYear();
+
+
+    /* =====================================================
+       ACTIVE NAVIGATION
+    ===================================================== */
+
+    const pageSections =
+        document.querySelectorAll(
+            "section[id]"
+        );
+
+
+    window.addEventListener(
+        "scroll",
+        () => {
+
+            let current = "";
+
+
+            pageSections.forEach(section => {
+
+                const sectionTop =
+                    section.offsetTop - 120;
+
+
+                if (
+                    window.scrollY >=
+                    sectionTop
+                ) {
+
+                    current =
+                        section.getAttribute(
+                            "id"
+                        );
+
+                }
+
+            });
+
+
+            document
+                .querySelectorAll(
+                    ".nav-links a"
+                )
+                .forEach(link => {
+
+                    link.style.color = "";
+
+                    if (
+                        link.getAttribute("href")
+                        === "#" + current
+                    ) {
+
+                        link.style.color =
+                            "var(--blue)";
+
+                    }
+
+                });
+
+        }
+    );
+
+
+</script>
+
+
+</body>
+</html
